@@ -1,0 +1,35 @@
+services:
+ database:
+  image: postgres:latest
+  container_name: postgres_production
+  restart: always
+  environment:
+   POSTGRES_USER: postgres
+   POSTGRES_PASSWORD: password
+   POSTGRES_DB: production_db
+  ports:
+   - "5432:5432"
+  volumes:
+   - pgdata:/var/lib/postgresql
+  networks:
+   - volve-net
+ jupyter:
+  image: jupyter/datascience-notebook:latest
+  container_name: jupyter_notebook
+  restart: always
+  ports:
+   - "8888:8888"
+   - "8050:8050"
+  volumes:
+   - ./notebooks:/home/jovyan/work
+  environment:
+   - JUPYTER_TOKEN=password
+  depends_on:
+   - database
+  networks:
+   - volve-net
+volumes:
+ pgdata:
+networks:
+ volve-net:
+  driver: bridge
