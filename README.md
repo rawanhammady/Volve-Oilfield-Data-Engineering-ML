@@ -12,7 +12,7 @@ An end-to-end data engineering and machine learning project built around the pub
 ### Daily Oil Production Forecasting
 Input features were shifted forward by 1 day (`_PREV`) so models predict daily oil volume (`BORE_OIL_VOL`) strictly from prior-day sensor and production values on a chronological 80/20 train/test split:
 
-| Model | MAE (Sm3/d) | R2 |
+| Model | MAE (Sm3/day) | R2 |
 | :--- | :---: | :---: |
 | Persistence Baseline (Yesterday = Today) | 21.53 | 0.95 |
 | Random Forest Regressor | 55.39 | 0.89 |
