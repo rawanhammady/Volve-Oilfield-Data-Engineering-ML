@@ -26,12 +26,14 @@ Monthly production features (`BORE_OIL_VOL`, `BORE_GAS_VOL`, `BORE_WAT_VOL`, `ON
 
 ## Project Structure
 ```text
-├── docker-compose.yml                  # PostgreSQL and JupyterLab container setup
+├── docker-compose.yml                       # PostgreSQL and JupyterLab container setup
 ├── notebooks/
-│   ├── volve_database_setup.ipynb      # Data ingestion, EDA, forecasting, and clustering
-│   ├── oil_volume_outliers.png         # Distribution and outlier plots
-│   ├── ml_evaluation_plots.png         # Feature importance and actual vs. predicted plots
-│   └── kmeans_clustering_results.png   # Monthly production cluster visualization
+│   ├── volve_database_setup.ipynb           # Data ingestion, EDA, forecasting, and clustering
+│   ├── oil_volume_outliers.png              # Distribution and outlier plots
+│   ├── ml_evaluation_plots.png              # Feature importance and actual vs. predicted plots
+|   ├── correlation_matrix.png               # Correlation matrix
+|   ├── hierarchical_clustering_results.png  # Monthly production cluster visualization (hierarchical)
+│   └── kmeans_clustering_results.png        # Monthly production cluster visualization (kmeans)
 └── README.md
 ```
 
